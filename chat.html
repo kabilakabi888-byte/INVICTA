@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Clean Madurai AI Chat</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg1: #e0f7fa;
+            --bg2: #b2ebf2;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --primary: #00796b;
+            --accent: #ff9800;
+            --button-bg: linear-gradient(135deg, #ff9800, #ff5722);
+            --text: #333;
+        }
+
+        .dark {
+            --bg1: #263238;
+            --bg2: #37474f;
+            --card-bg: rgba(30, 30, 30, 0.9);
+            --primary: #80cbc4;
+            --accent: #ffb74d;
+            --button-bg: linear-gradient(135deg, #ffb74d, #ff8a65);
+            --text: #eceff1;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: repeating-linear-gradient(135deg,
+                    var(--bg1),
+                    var(--bg1) 15px,
+                    var(--bg2) 15px,
+                    var(--bg2) 30px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .chat-container {
+            width: 420px;
+            height: 650px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+            padding: 14px;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .home-btn {
+            position: absolute;
+            left: 12px;
+            top: 10px;
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #ffeb3b, #ff9800);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.8);
+            animation: bounce 2s infinite;
+        }
+
+        .theme-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--button-bg);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background: #f1f8e9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            margin: 6px 0;
+            animation: fadeMsg 0.3s ease;
+            font-size: 13.5px;
+        }
+
+        .user {
+            background: linear-gradient(135deg, #90caf9, #64b5f6);
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .bot {
+            background: linear-gradient(135deg, #a5d6a7, #81c784);
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .label {
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .input-area {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 8px;
+            border-top: 1px solid #ccc;
+            background: #ffffff;
+        }
+
+        input[type=text] {
+            flex: 1;
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            margin: 4px;
+            padding: 8px 12px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, #ff9800, #ff5722);
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        select {
+            margin: 4px;
+            padding: 6px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" title="Switch theme">🌙</button>
+
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="home-btn" onclick="goHome()">🏡</div>
+            ♻️ Clean Madurai AI
+        </div>
+
+        <div id="chatBox" class="chat-box">
+            <div class="message bot">
+                <div class="label">AI</div>
+                Send complaint by text, voice, or image. Location and priority will be added automatically.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Type your complaint..." />
+            <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button onclick="sendMessage()">Send</button>
+            <button onclick="startVoice()">🎤</button>
+            <input type="file" id="imageInput" accept="image/*" onchange="sendImage()" />
+            <button onclick="getLocation()">📍</button>
+        </div>
+    </div>
+
+    <script>
+        let userLocation = "Not shared";
+
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        /* LOCATION */
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    userLocation = "Lat: " + pos.coords.latitude.toFixed(3) +
+                        ", Lon: " + pos.coords.longitude.toFixed(3);
+                    addMessage("Location shared: " + userLocation, "user");
+                });
+            }
+        }
+
+        /* VOICE */
+        function startVoice() {
+            let recognition = new webkitSpeechRecognition();
+            recognition.lang = "en-IN";
+            recognition.start();
+            recognition.onresult = function (event) {
+                document.getElementById("userInput").value = event.results[0][0].transcript;
+            }
+        }
+
+        /* IMAGE */
+        function sendImage() {
+            let file = document.getElementById("imageInput").files[0];
+            if (!file) return;
+            addMessage("Image uploaded: " + file.name, "user");
+        }
+
+        /* TEXT */
+        function sendMessage() {
+            let text = document.getElementById("userInput").value.trim();
+            if (text === "") return;
+
+            let priority = document.getElementById("priority").value;
+            addMessage(text + " (Priority: " + priority + ")", "user");
+
+            let category = classifyComplaint(text);
+            let reply = "Category: " + category +
+                " | Priority: " + priority +
+                " | Location: " + userLocation +
+                ". Complaint forwarded to department.";
+
+            setTimeout(() => addMessage(reply, "bot"), 600);
+            document.getElementById("userInput").value = "";
+        }
+
+        /* DISPLAY */
+        function addMessage(text, sender) {
+            let chatBox = document.getElementById("chatBox");
+            let msg = document.createElement("div");
+            msg.className = "message " + sender;
+
+            let label = document.createElement("div");
+            label.className = "label";
+            label.innerText = sender === "user" ? "YOU" : "AI";
+
+            let content = document.createElement("div");
+            content.innerText = text;
+
+            msg.appendChild(label);
+            msg.appendChild(content);
+            chatBox.appendChild(msg);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        /* CLASSIFICATION */
+        function classifyComplaint(text) {
+            text = text.toLowerCase();
+            if (text.includes("garbage") || text.includes("குப்பை")) return "Garbage";
+            if (text.includes("drain") || text.includes("சாக்கடை")) return "Drainage";
+            if (text.includes("plastic") || text.includes("பிளாஸ்டிக்")) return "Plastic Burning";
+            return "General Cleanliness";
+        }
+
+        /* THEME SUPPORT */
+        function loadTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+            updateToggle();
+        }
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+            updateToggle();
+        }
+        function updateToggle() {
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.innerText = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+        window.onload = loadTheme;
+    </script>
+
+</body>
+
+</html>

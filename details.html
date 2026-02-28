@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Details</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg1: #e0f7fa;
+            --bg2: #b2ebf2;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --primary: #00695c;
+            --button-bg: linear-gradient(135deg, #00796b, #004d40);
+            --accent: #ff9800;
+            --text: #333;
+        }
+
+        .dark {
+            --bg1: #263238;
+            --bg2: #37474f;
+            --card-bg: rgba(30, 30, 30, 0.9);
+            --primary: #80cbc4;
+            --button-bg: linear-gradient(135deg, #455a64, #37474f);
+            --accent: #ffb74d;
+            --text: #eceff1;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: repeating-linear-gradient(135deg,
+                    var(--bg1),
+                    var(--bg1) 15px,
+                    var(--bg2) 15px,
+                    var(--bg2) 30px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* FORM CARD */
+        .form-container {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 22px;
+            padding: 22px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            animation: slideIn 1s ease;
+            position: relative;
+        }
+
+        /* BACK HOME BUTTON */
+        .home-btn {
+            position: absolute;
+            top: -18px;
+            left: -18px;
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffeb3b, #ff9800);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 152, 0, 0.8);
+            animation: pulse 2s infinite;
+        }
+
+        .theme-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--button-bg);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .home-btn:hover {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        /* TITLE */
+        h2 {
+            text-align: center;
+            color: #00695c;
+            margin-bottom: 10px;
+        }
+
+        /* INPUT EFFECT */
+        label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 12px;
+            border-radius: 12px;
+            border: 1px solid #aaa;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #00796b;
+            box-shadow: 0 0 8px rgba(0, 121, 107, 0.6);
+            transform: scale(1.02);
+        }
+
+        /* BUTTON */
+        button {
+            width: 100%;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(135deg, #00796b, #004d40);
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            animation: glow 2s infinite alternate;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 5px #00796b;
+            }
+
+            to {
+                box-shadow: 0 0 20px #004d40;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 5px orange;
+            }
+
+            50% {
+                box-shadow: 0 0 20px orange;
+            }
+
+            100% {
+                box-shadow: 0 0 5px orange;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" title="Switch theme">🌙</button>
+
+    <div class="form-container">
+
+        <!-- BACK TO HOME -->
+        <div class="home-btn" onclick="goHome()">🏠</div>
+
+        <h2>👤 User Details</h2>
+
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Gender</label>
+        <select id="gender">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Age</label>
+        <input type="number" id="age">
+
+        <label>Your Location</label>
+        <input type="text" id="location">
+
+        <label>Complaint Place</label>
+        <input type="text" id="place">
+
+        <label>Why are you complaining?</label>
+        <textarea id="reason"></textarea>
+
+        <button onclick="goToChat()">Continue to Chat</button>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        function goToChat() {
+            let userData = {
+                name: document.getElementById("name").value,
+                gender: document.getElementById("gender").value,
+                age: document.getElementById("age").value,
+                location: document.getElementById("location").value,
+                place: document.getElementById("place").value,
+                reason: document.getElementById("reason").value
+            };
+
+            localStorage.setItem("userData", JSON.stringify(userData));
+            window.location.href = "chat.html";
+        }
+
+        /* THEME HANDLING */
+        function loadTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+            updateToggle();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+            updateToggle();
+        }
+
+        function updateToggle() {
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.innerText = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+
+        window.onload = loadTheme;
+    </script>
+
+</body>
+
+</html>

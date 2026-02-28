@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Clean Madurai AI</title>
+
+    <style>
+        :root {
+            --bg1: #e0f7fa;
+            --bg2: #b2ebf2;
+            --primary: #00695c;
+            --accent: #4caf50;
+            --nav-bg: #004d40;
+            --button-bg: #00796b;
+            --button-hover: #00695c;
+            --text: #333;
+            --card-bg: rgba(255, 255, 255, 0.92);
+        }
+
+        .dark {
+            --bg1: #263238;
+            --bg2: #37474f;
+            --primary: #80cbc4;
+            --accent: #c5e1a5;
+            --nav-bg: #37474f;
+            --button-bg: #455a64;
+            --button-hover: #546e7a;
+            --text: #eceff1;
+            --card-bg: rgba(30, 30, 30, 0.9);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: repeating-linear-gradient(135deg,
+                    var(--bg1),
+                    var(--bg1) 15px,
+                    var(--bg2) 15px,
+                    var(--bg2) 30px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", sans-serif;
+            color: var(--text);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .container {
+            width: 460px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            position: relative;
+            padding-bottom: 90px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            animation: glowTitle 2s infinite alternate;
+        }
+
+        @keyframes glowTitle {
+            from {
+                text-shadow: 0 0 0px #4caf50;
+            }
+
+            to {
+                text-shadow: 0 0 10px #4caf50;
+            }
+        }
+
+        .lang-buttons {
+            margin: 10px 0 15px;
+        }
+
+        .lang-buttons button {
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            margin: 0 5px;
+            background: #00796b;
+            color: white;
+            font-size: 14px;
+            transition: transform 0.3s;
+        }
+
+        .lang-buttons button:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: var(--button-bg);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .tagline {
+            font-style: italic;
+            margin-top: -5px;
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        p,
+        li {
+            font-size: 14.5px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        ul {
+            text-align: left;
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        /* BOTTOM NAV BAR */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            background: #004d40;
+            border-radius: 0 0 25px 25px;
+            overflow: hidden;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(80px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .bottom-nav button {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: white;
+            padding: 12px 5px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .bottom-nav button:hover {
+            background: #00695c;
+            transform: translateY(-4px);
+        }
+
+        .bottom-nav span {
+            display: block;
+            font-size: 20px;
+            animation: bounce 1.5s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        /* Hide Tamil initially */
+        #ta {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <button id="themeToggle" class="theme-btn" onclick="toggleTheme()" title="Switch theme">🌙</button>
+        <h1>🛕 🌱 Clean Madurai AI</h1>
+        <p class="tagline">அருகில் சுத்தம், நமது பொறுப்பு</p>
+
+        <div class="lang-buttons">
+            <button onclick="setLang('en')">English</button>
+            <button onclick="setLang('ta')">தமிழ்</button>
+        </div>
+
+        <!-- English -->
+        <div id="en">
+            <p>
+                Welcome to the Clean Madurai AI Complaint System.
+                This app helps citizens easily report cleanliness issues.
+            </p>
+
+            <ul>
+                <li>Type complaints in English or Tamil</li>
+                <li>Report garbage, drainage, and plastic burning issues</li>
+                <li>AI automatically classifies your complaint</li>
+                <li>Complaint is forwarded to the correct department</li>
+                <li>Fast, simple, and citizen-friendly system</li>
+            </ul>
+
+            <p><b>Select an option below to continue.</b></p>
+        </div>
+
+        <!-- Tamil -->
+        <div id="ta">
+            <p>
+                Clean Madurai AI புகார் அமைப்பிற்கு வரவேற்கிறோம்.
+                இந்த செயலி மூலம் பொதுமக்கள் சுத்தம் தொடர்பான புகார்களை எளிதாக தெரிவிக்கலாம்.
+            </p>
+
+            <ul>
+                <li>தமிழ் அல்லது ஆங்கிலத்தில் புகார் அளிக்கலாம்</li>
+                <li>குப்பை, கால்வாய், பிளாஸ்டிக் எரிப்பு குறித்து புகார் அளிக்கலாம்</li>
+                <li>AI தானாகவே புகாரை வகைப்படுத்தும்</li>
+                <li>சம்பந்தப்பட்ட துறைக்கு புகார் அனுப்பப்படும்</li>
+                <li>வேகமான மற்றும் எளிய சேவை</li>
+            </ul>
+
+            <p><b>கீழே உள்ள விருப்பத்தைத் தேர்ந்தெடுக்கவும்.</b></p>
+        </div>
+
+        <!-- Bottom Buttons -->
+        <div class="bottom-nav">
+            <button onclick="goPage('details.html')">
+                <span>📝</span>Enter Details
+            </button>
+            <button onclick="goPage('chat.html')">
+                <span>💬</span>Chat
+            </button>
+            <button onclick="goPage('status.html')">
+                <span>📊</span>Status
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        function setLang(lang) {
+            document.getElementById("en").style.display = "none";
+            document.getElementById("ta").style.display = "none";
+            document.getElementById(lang).style.display = "block";
+        }
+
+        function goPage(page) {
+            window.location.href = page;
+        }
+
+        /* THEME */
+        function loadTheme() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark');
+            }
+            updateToggle();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+            updateToggle();
+        }
+
+        function updateToggle() {
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.innerText = document.body.classList.contains('dark') ? '☀️' : '🌙';
+        }
+
+        window.onload = loadTheme;
+    </script>
+
+</body>
+
+</html>
